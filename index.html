@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 5 English Quiz - El Husseiny English</title>
+  <style>
+    :root {
+      --bg: #f4f7ff;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --secondary: #7c3aed;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+      color: var(--text);
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(120deg, #1d4ed8, #7c3aed, #0284c7);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.22);
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      background: #fff;
+    }
+
+    .brand h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .student-bar {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .student-bar label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .student-bar input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #1e3a8a;
+      border-bottom: 2px dashed #dbeafe;
+      padding-bottom: 10px;
+    }
+
+    .word-bank {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+
+    .dialogue-box {
+      background: #faf5ff;
+      border-left: 5px solid var(--secondary);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 2.1;
+      font-size: 1.03rem;
+    }
+
+    .passage-box {
+      background: #f0fdf4;
+      border-left: 5px solid var(--success);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 1.85;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    select.inline-select {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 2px solid #7c3aed;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin: 0 4px;
+    }
+
+    .q-item {
+      padding: 14px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: #fafcff;
+    }
+
+    .q-stem {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.03rem;
+    }
+
+    .meta-tag {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .q-input, .short-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .correct-box {
+      border-color: var(--success) !important;
+      background: #f0fdf4 !important;
+    }
+
+    .wrong-box {
+      border-color: var(--danger) !important;
+      background: #fef2f2 !important;
+    }
+
+    .feedback.ok { color: var(--success); display: block; }
+    .feedback.bad { color: var(--danger); display: block; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .result-card {
+      display: none;
+      background: #fff;
+      border: 3px solid var(--primary);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="mr-mohamed.png" alt="Mr. Mohamed Hussein" onerror="this.style.display='none'" />
+        <div>
+          <h1>Primary 5 Interactive English Quiz</h1>
+          <p>El Husseiny English — Mr. Mohamed Hussein</p>
+        </div>
+      </div>
+      <div class="badge">16 Questions<br />Auto-Grading</div>
+    </header>
+
+    <div class="student-bar">
+      <div>
+        <label for="studentName">Student Name / اسم الطالب</label>
+        <input id="studentName" type="text" placeholder="Enter your name" />
+      </div>
+      <div>
+        <label for="studentClass">Group / Class</label>
+        <input id="studentClass" type="text" placeholder="Primary 5" />
+      </div>
+    </div>
+
+    <!-- 1. Dialogue -->
+    <section class="section">
+      <h2 class="section-title">1. Read and complete the following dialogue with the words from the list.</h2>
+      <div class="word-bank">bike &nbsp;-&nbsp; forces &nbsp;-&nbsp; ridden &nbsp;-&nbsp; week &nbsp;-&nbsp; typed</div>
+      <div class="dialogue-box">
+        <div><strong>Ali:</strong> Have you seen my new bike?</div>
+        <div><strong>Hamza:</strong> No, I haven't.</div>
+        <div>
+          <strong>Ali:</strong> I got it last (1)
+          <select class="inline-select" id="d1">
+            <option value="">-- choose --</option>
+            <option value="bike">bike</option>
+            <option value="forces">forces</option>
+            <option value="ridden">ridden</option>
+            <option value="week">week</option>
+            <option value="typed">typed</option>
+          </select>
+          from my grandparents.
+        </div>
+        <div>
+          <strong>Hamza:</strong> That is great! Shall I get my (2)
+          <select class="inline-select" id="d2">
+            <option value="">-- choose --</option>
+            <option value="bike">bike</option>
+            <option value="forces">forces</option>
+            <option value="ridden">ridden</option>
+            <option value="week">week</option>
+            <option value="typed">typed</option>
+          </select>
+          and we can cycle together?
+        </div>
+        <div>
+          <strong>Ali:</strong> Well, I haven't (3)
+          <select class="inline-select" id="d3">
+            <option value="">-- choose --</option>
+            <option value="bike">bike</option>
+            <option value="forces">forces</option>
+            <option value="ridden">ridden</option>
+            <option value="week">week</option>
+            <option value="typed">typed</option>
+          </select>
+          a bike before. I don't know how.
+        </div>
+        <div><strong>Hamza:</strong> I can teach you. It's easy.</div>
+        <div><strong>Ali:</strong> How?</div>
+        <div>
+          <strong>Hamza:</strong> It's all about the (4)
+          <select class="inline-select" id="d4">
+            <option value="">-- choose --</option>
+            <option value="bike">bike</option>
+            <option value="forces">forces</option>
+            <option value="ridden">ridden</option>
+            <option value="week">week</option>
+            <option value="typed">typed</option>
+          </select>
+          which we learned about in our science lesson yesterday.
+        </div>
+        <div id="dFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- 2. Reading Comprehension -->
+    <section class="section">
+      <h2 class="section-title">2. Read the following text and answer the questions.</h2>
+      <div class="passage-box">
+        Riding a bike is all about the forces. You push the pedals to move the bike. So that is a push force. You can also use force to stop the bike, by using the brakes. That slows down the wheels. If you want to increase your speed, push the pedals more quickly. You need to cycle harder when you go up that hill. That's a push force. When you go down the hill, the bike is going to go faster, so you'll need to use the brakes. When you cycle too slowly, the bike will fall over.
+      </div>
+
+      <div class="q-item" id="q_r1">
+        <div class="q-stem">A.1. The main idea of the text is about "...".</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="r1" value="a" /> a. Healthy food</label>
+          <label class="opt-label"><input type="radio" name="r1" value="b" /> b. Places</label>
+          <label class="opt-label"><input type="radio" name="r1" value="c" /> c. Jobs</label>
+          <label class="opt-label"><input type="radio" name="r1" value="d" /> d. Riding a bike</label>
+        </div>
+        <div class="feedback" id="fb_r1"></div>
+      </div>
+
+      <div class="q-item" id="q_r2">
+        <div class="q-stem">A.2. The opposite of the verb "move" is "...".</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="r2" value="a" /> a. cycle</label>
+          <label class="opt-label"><input type="radio" name="r2" value="b" /> b. stop</label>
+          <label class="opt-label"><input type="radio" name="r2" value="c" /> c. want</label>
+          <label class="opt-label"><input type="radio" name="r2" value="d" /> d. increase</label>
+        </div>
+        <div class="feedback" id="fb_r2"></div>
+      </div>
+
+      <div class="q-item" id="q_r3">
+        <div class="q-stem">B.3. What happens when you go down the hill?</div>
+        <input type="text" class="short-input" id="r3" placeholder="Write your answer..." />
+        <div class="feedback" id="fb_r3"></div>
+      </div>
+
+      <div class="q-item" id="q_r4">
+        <div class="q-stem">B.4. How can we stop the bike?</div>
+        <input type="text" class="short-input" id="r4" placeholder="Write your answer..." />
+        <div class="feedback" id="fb_r4"></div>
+      </div>
+    </section>
+
+    <!-- 3. Choose (Question Tags) -->
+    <section class="section">
+      <h2 class="section-title">3. Choose the correct answer from a, b, c or d.</h2>
+
+      <div class="q-item" id="q_c1">
+        <div class="q-stem">1. You don't put sugar in coffee, .........................?</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c1" value="a" /> a. do you</label>
+          <label class="opt-label"><input type="radio" name="c1" value="b" /> b. don't you</label>
+          <label class="opt-label"><input type="radio" name="c1" value="c" /> c. is it</label>
+          <label class="opt-label"><input type="radio" name="c1" value="d" /> d. isn't it</label>
+        </div>
+        <div class="feedback" id="fb_c1"></div>
+      </div>
+
+      <div class="q-item" id="q_c2">
+        <div class="q-stem">2. He's still sleeping, .........................? <span class="meta-tag">[Port Said - North Port Said 2024]</span></div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c2" value="a" /> a. is he</label>
+          <label class="opt-label"><input type="radio" name="c2" value="b" /> b. isn't he</label>
+          <label class="opt-label"><input type="radio" name="c2" value="c" /> c. wasn't he</label>
+          <label class="opt-label"><input type="radio" name="c2" value="d" /> d. was he</label>
+        </div>
+        <div class="feedback" id="fb_c2"></div>
+      </div>
+
+      <div class="q-item" id="q_c3">
+        <div class="q-stem">3. Sally and her brother traveled by plane, didn't .........................? <span class="meta-tag">[Beni Suef - 2024]</span></div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c3" value="a" /> a. we</label>
+          <label class="opt-label"><input type="radio" name="c3" value="b" /> b. they</label>
+          <label class="opt-label"><input type="radio" name="c3" value="c" /> c. she</label>
+          <label class="opt-label"><input type="radio" name="c3" value="d" /> d. he</label>
+        </div>
+        <div class="feedback" id="fb_c3"></div>
+      </div>
+
+      <div class="q-item" id="q_c4">
+        <div class="q-stem">4. She looks tired, .........................?</div>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="c4" value="a" /> a. does she</label>
+          <label class="opt-label"><input type="radio" name="c4" value="b" /> b. doesn't she</label>
+          <label class="opt-label"><input type="radio" name="c4" value="c" /> c. did she</label>
+          <label class="opt-label"><input type="radio" name="c4" value="d" /> d. didn't she</label>
+        </div>
+        <div class="feedback" id="fb_c4"></div>
+      </div>
+    </section>
+
+    <!-- 4. Reorder -->
+    <section class="section">
+      <h2 class="section-title">4. Put the words in the correct order to make sentences.</h2>
+
+      <div class="q-item" id="q_o1">
+        <div class="q-stem">1. is - force - pull - Tension - a.</div>
+        <input type="text" class="q-input" id="o1" placeholder="Type the correct sentence..." />
+        <div class="feedback" id="fb_o1"></div>
+      </div>
+
+      <div class="q-item" id="q_o2">
+        <div class="q-stem">2. you - Have - my - bike - new - seen ?</div>
+        <input type="text" class="q-input" id="o2" placeholder="Type the correct question..." />
+        <div class="feedback" id="fb_o2"></div>
+      </div>
+
+      <div class="q-item" id="q_o3">
+        <div class="q-stem">3. cycles - and down - Mazen - up - quickly - the hill.</div>
+        <input type="text" class="q-input" id="o3" placeholder="Type the correct sentence..." />
+        <div class="feedback" id="fb_o3"></div>
+      </div>
+
+      <div class="q-item" id="q_o4">
+        <div class="q-stem">4. use - you - When - the - do - brakes ?</div>
+        <input type="text" class="q-input" id="o4" placeholder="Type the correct question..." />
+        <div class="feedback" id="fb_o4"></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn-submit" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+      <button type="button" class="btn-reset" onclick="resetQuiz()">Reset Quiz</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div id="resultTitle" style="font-size:1.25rem;font-weight:800;"></div>
+      <div class="score-big" id="scoreText"></div>
+      <div id="percentText" style="color:#475569;font-weight:700;"></div>
+    </div>
+  </div>
+
+  <script>
+    const normalize = (str) =>
+      str
+        .toLowerCase()
+        .replace(/[?.!,;:"'’‘`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    function setFeedback(boxId, fbId, isCorrect, correctMsg) {
+      const box = document.getElementById(boxId);
+      const fb = document.getElementById(fbId);
+      if (!box || !fb) return;
+      box.classList.remove("correct-box", "wrong-box");
+      fb.classList.remove("ok", "bad");
+      if (isCorrect) {
+        box.classList.add("correct-box");
+        fb.classList.add("ok");
+        fb.textContent = "Correct!";
+      } else {
+        box.classList.add("wrong-box");
+        fb.classList.add("bad");
+        fb.textContent = "Correct answer: " + correctMsg;
+      }
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      const total = 16; // 4 dialogue + 6 multiple choice + 2 short answers + 4 reorder
+
+      // Dialogue (4)
+      const dAns = { d1: "week", d2: "bike", d3: "ridden", d4: "forces" };
+      let dCorrect = 0;
+      Object.keys(dAns).forEach((id) => {
+        const el = document.getElementById(id);
+        const ok = el.value === dAns[id];
+        if (ok) { score++; dCorrect++; }
+        el.style.borderColor = ok ? "#16a34a" : "#dc2626";
+      });
+      const dFb = document.getElementById("dFeedback");
+      dFb.className = dCorrect === 4 ? "feedback ok" : "feedback bad";
+      dFb.textContent =
+        dCorrect === 4
+          ? "Dialogue: 4/4 Correct!"
+          : `Dialogue: ${dCorrect}/4 — Answers: (1) week, (2) bike, (3) ridden, (4) forces.`;
+
+      // Reading MCQ (2)
+      const mcqAns = { r1: "d", r2: "b", c1: "a", c2: "b", c3: "b", c4: "b" };
+      const mcqLabels = {
+        r1: "d. Riding a bike",
+        r2: "b. stop",
+        c1: "a. do you",
+        c2: "b. isn't he",
+        c3: "b. they",
+        c4: "b. doesn't she"
+      };
+
+      Object.keys(mcqAns).forEach((name) => {
+        const chosen = document.querySelector(`input[name="${name}"]:checked`);
+        const ok = chosen && chosen.value === mcqAns[name];
+        if (ok) score++;
+        setFeedback("q_" + name, "fb_" + name, ok, mcqLabels[name]);
+      });
+
+      // Reading Short Answers (2)
+      const r3Val = normalize(document.getElementById("r3").value);
+      const r3Ok = r3Val.includes("faster") || r3Val.includes("use the brakes");
+      if (r3Ok) score++;
+      setFeedback("q_r3", "fb_r3", r3Ok, "The bike is going to go faster, so you'll need to use the brakes.");
+
+      const r4Val = normalize(document.getElementById("r4").value);
+      const r4Ok = r4Val.includes("brakes") || r4Val.includes("force");
+      if (r4Ok) score++;
+      setFeedback("q_r4", "fb_r4", r4Ok, "We can stop the bike by using the brakes.");
+
+      // Reorder (4)
+      const orderAns = {
+        o1: "tension is a pull force",
+        o2: "have you seen my new bike",
+        o3: "mazen cycles up and down the hill quickly",
+        o4: "when do you use the brakes"
+      };
+      const orderDisplay = {
+        o1: "Tension is a pull force.",
+        o2: "Have you seen my new bike?",
+        o3: "Mazen cycles up and down the hill quickly.",
+        o4: "When do you use the brakes?"
+      };
+
+      Object.keys(orderAns).forEach((id) => {
+        const val = normalize(document.getElementById(id).value);
+        const ok = val === orderAns[id];
+        if (ok) score++;
+        setFeedback("q_" + id, "fb_" + id, ok, orderDisplay[id]);
+      });
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("resultTitle").textContent = `Result for ${name}`;
+      document.getElementById("scoreText").textContent = `${score} / ${total}`;
+      document.getElementById("percentText").textContent = `Score: ${pct}%`;
+      const card = document.getElementById("resultCard");
+      card.style.display = "block";
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll("select.inline-select").forEach((s) => {
+        s.value = "";
+        s.style.borderColor = "#7c3aed";
+      });
+      document.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false));
+      document.querySelectorAll(".q-input, .short-input").forEach((i) => (i.value = ""));
+      document.querySelectorAll(".q-item").forEach((q) => q.classList.remove("correct-box", "wrong-box"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.textContent = "";
+      });
+      document.getElementById("resultCard").style.display = "none";
+    }
+  </script>
+</body>
+</html>
